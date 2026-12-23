@@ -44,7 +44,7 @@ curl -fsSL https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh
 ---
 
 ### Step 2: Configure 2026 Security Hardening & AI Agent Settings
-* **What:** Create `~/.config/mise/config.toml` with supply-chain cooldowns, signature checks, strict trust, and AI skill sync ([Settings Docs](https://jdx.dev/configuration/settings.html)).
+* **What:** Create `~/.config/mise/config.toml` with supply-chain cooldowns, signature checks, strict trust, and AI skill sync ([Settings Docs](https://mise.jdx.dev/configuration/settings.html)).
 * **Why:** Protects against compromised upstream releases and malicious cloned repositories.
 * **How:**
 ```bash
@@ -66,15 +66,15 @@ EOF
 ```
 
 #### Setting Rationale & Official Evidence
-* `minimum_release_age = "72h"`: Blocks newly published versions for 72 hours against supply-chain attacks ([Discussion #8711](https://github.com)).
-* `paranoid = true`: Requires explicit `mise trust` (by content hash) before running repo configs or hooks ([Paranoid Docs](https://jdx.dev/paranoid.html)). Never set `trusted_config_paths` globally ([Security Docs](https://jdx.dev/security.html)).
-* `aqua.cosign / slsa / minisign`: Enforces cryptographic provenance checks on prebuilt binaries ([Security Docs](https://jdx.dev/security.html)).
-* `skills.auto_sync / prune`: Keeps offline AI agent skills synced in `~/.agents/skills/mise` ([Agents Docs](https://jdx.dev/agents.html)).
+* `minimum_release_age = "72h"`: Blocks newly published versions for 72 hours against supply-chain attacks ([Discussion #8711](https://github.com/jdx/mise/discussions/8711)).
+* `paranoid = true`: Requires explicit `mise trust` (by content hash) before running repo configs or hooks ([Paranoid Docs](https://mise.jdx.dev/paranoid.html)). Never set `trusted_config_paths` globally ([Security Docs](https://mise.jdx.dev/security.html)).
+* `aqua.cosign / slsa / minisign`: Enforces cryptographic provenance checks on prebuilt binaries ([Security Docs](https://mise.jdx.dev/security.html)).
+* `skills.auto_sync / prune`: Keeps offline AI agent skills synced in `~/.agents/skills/mise` ([Agents Docs](https://mise.jdx.dev/agents.html)).
 
 ---
 
 ### Step 3: Shell Activation, AI Agent `shims`, and Built-in Skills
-* **What:** Add `shims` to `~/.profile` for non-interactive AI subshells, activate in `~/.bashrc`, and run `mise skills sync --global` ([Agents Docs](https://jdx.dev/agents.html)).
+* **What:** Add `shims` to `~/.profile` for non-interactive AI subshells, activate in `~/.bashrc`, and run `mise skills sync --global` ([Agents Docs](https://mise.jdx.dev/agents.html)).
 * **How:**
 ```bash
 if ! grep -q '.local/share/mise/shims' ~/.profile; then
