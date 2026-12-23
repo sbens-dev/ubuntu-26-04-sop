@@ -42,7 +42,7 @@ git config --global commit.gpgsign true
 
 ---
 
-## 4. Install `chezmoi` (`~/.local/bin`) & Enable Auto-Sync
+## 4. Install [`chezmoi`](https://github.com/twpayne/chezmoi/releases/latest) (`~/.local/bin`) & Enable Auto-Sync
 
 ```bash
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin

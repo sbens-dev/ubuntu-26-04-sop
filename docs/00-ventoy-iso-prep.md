@@ -5,8 +5,8 @@
 ---
 
 ## 1. Download Official Files
-1. **Ubuntu 26.04.1 LTS Desktop (`x86_64`):** Download `ubuntu-26.04.1-desktop-amd64.iso` and `SHA256SUMS` from `releases.ubuntu.com`.
-2. **Ventoy:** Download the latest release (`ventoy-*-linux.tar.gz` or Windows ZIP) from the official GitHub repository (`ventoy/Ventoy`).
+1. **Ubuntu 26.04.1 LTS Desktop (`x86_64`):** Download `ubuntu-26.04.1-desktop-amd64.iso` and `SHA256SUMS` from the [Official Ubuntu 26.04 Release Server](https://releases.ubuntu.com/26.04/).
+2. **Ventoy USB Tool:** Download the latest release (`ventoy-*-linux.tar.gz` or Windows `.zip`) from the [Official Ventoy GitHub Releases](https://github.com/ventoy/Ventoy/releases/latest).
 
 ---
 

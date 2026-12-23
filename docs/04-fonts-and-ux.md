@@ -15,8 +15,8 @@ sudo apt install -y ttf-mscorefonts-installer fonts-crosextra-carlito fonts-cros
 ## 2. Install User-Space Fonts (`~/.local/share/fonts`)
 
 1. **Windows `Segoe UI` (15 `.ttf` files):** Copy signed `segoeui*.ttf` files into `~/.local/share/fonts/SegoeUI/`.
-2. **IBM Plex Sans & Arabic:** Extract official `IBM Plex Sans` and `IBM Plex Sans Arabic` into `~/.local/share/fonts/IBMPlexSans/` and `~/.local/share/fonts/IBMPlexSansArabic/`.
-3. **Strict Monospace Nerd Fonts (`Mono` only):** Extract `JetBrainsMono` and `CascadiaCode` Nerd Fonts, keeping only `*NerdFontMono*` files to keep directory size lean (`~132MB` total) and prevent wide glyph stretching:
+2. **IBM Plex Sans & Arabic:** Extract official [IBM Plex Releases](https://github.com/IBM/plex/releases/latest) (`IBM Plex Sans` & `IBM Plex Sans Arabic`) into `~/.local/share/fonts/IBMPlexSans/` and `~/.local/share/fonts/IBMPlexSansArabic/`.
+3. **Strict Monospace Nerd Fonts (`Mono` only):** Extract `JetBrainsMono` and `CascadiaCode` from [Nerd Fonts GitHub Releases](https://github.com/ryanoasis/nerd-fonts/releases/latest), keeping only `*NerdFontMono*` files to keep directory size lean (`~132MB` total) and prevent wide glyph stretching:
 
 ```bash
 mkdir -p ~/.local/share/fonts/{SegoeUI,IBMPlexSans,IBMPlexSansArabic,JetBrainsMonoNF,CascadiaCodeNF}
