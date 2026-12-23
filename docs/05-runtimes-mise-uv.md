@@ -46,7 +46,6 @@ curl -fsSL https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh
 ### Step 2: Configure 2026 Security Hardening & AI Agent Settings
 * **What:** Create `~/.config/mise/config.toml` with supply-chain cooldowns, signature checks, strict trust, and AI skill sync ([Settings Docs](https://mise.jdx.dev/configuration/settings.html)).
 * **Why:** Protects against compromised upstream releases and malicious cloned repositories.
-* **How:**
 ```bash
 mkdir -p ~/.config/mise
 cat << 'EOF' > ~/.config/mise/config.toml
@@ -76,7 +75,6 @@ EOF
 
 ### Step 3: Shell Activation, AI Agent `shims`, and Built-in Skills
 * **What:** Add `shims` to `~/.profile` for non-interactive AI subshells, activate in `~/.bashrc`, and run `mise skills sync --global` ([Agents Docs](https://mise.jdx.dev/agents.html)).
-* **How:**
 ```bash
 if ! grep -q '.local/share/mise/shims' ~/.profile; then
   printf '\n# mise shims for AI coding agents\nif [ -d "$HOME/.local/share/mise/shims" ]; then\n    PATH="$HOME/.local/share/mise/shims:$PATH"\nfi\n' >> ~/.profile
