@@ -16,11 +16,11 @@
 
 | Priority | Lesson / Phase | 🎯 What We Do | 💡 Why It Comes Here | ⏱️ Time | 📖 Detailed Lesson |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **P0** | 💿 **Media Prep** | Create a reusable Ventoy USB drive & verify official Ubuntu ISO (`SHA256`) | Prevents corrupted installs and eliminates repeated USB re-flashing | `5m` | [00-ventoy-iso-prep.md](docs/00-ventoy-iso-prep.md) |
-| **P1** | ⚙️ **Base OS** | Configure UEFI/AHCI BIOS & install clean Ubuntu 26.04.1 LTS (`ext4` + `fstrim`) | Establishes fast GPT boot, SSD wear protection, and a bloat-free base | `10m` | [01-ubuntu-base-install.md](docs/01-ubuntu-base-install.md) |
-| **P2** | 🛡️ **Security** | Update system, enable `UFW` firewall & purge telemetry daemons | Closes exposed network ports and stops background tracking before going online | `3m` | [02-security-and-privacy.md](docs/02-security-and-privacy.md) |
-| **P3** | 🔐 **Identity & Backup** | Authenticate `gh`, configure SSH commit signing & `chezmoi` auto-sync | Ensures every future config file is cryptographically signed and backed up | `5m` | [03-git-ssh-and-chezmoi.md](docs/03-git-ssh-and-chezmoi.md) |
-| **P4** | 🎨 **Typography & UX** | Install Windows & Nerd Fonts (`Mono`) in `~/.local/share/fonts` + `Fontconfig` | Delivers crisp bilingual (Latin/Arabic) rendering and terminal icon alignment | `5m` | [04-fonts-and-ux.md](docs/04-fonts-and-ux.md) |
+| **P0** | 💿 **Media Prep** | Create a reusable Ventoy USB drive & verify Ubuntu ISO (`SHA256`) & patch Windows OEM `ei.cfg` | Prevents corrupted installs and eliminates repeated USB re-flashing | `5m` | [00-ventoy-iso-prep.md](docs/00-ventoy-iso-prep.md) |
+| **P1** | ⚙️ **Base OS** | Configure UEFI/AHCI BIOS & dual-boot `diskpart`, `os-prober`, RTC sync & clean `ext4` install | Establishes fast GPT boot, SSD wear protection, and a bloat-free base | `10m` | [01-ubuntu-base-install.md](docs/01-ubuntu-base-install.md) |
+| **P2** | 🛡️ **Security** | Update system, enable `UFW` firewall & purge telemetry, install base tools & `AppArmor` notes | Closes exposed network ports and stops background tracking before going online | `3m` | [02-security-and-privacy.md](docs/02-security-and-privacy.md) |
+| **P3** | 🔐 **Identity & Backup** | Authenticate `gh`, configure 31-rule `.gitconfig`, `allowed_signers` & `systemd` sync | Ensures every future config file is cryptographically signed and backed up | `5m` | [03-git-ssh-and-chezmoi.md](docs/03-git-ssh-and-chezmoi.md) |
+| **P4** | 🎨 **Typography & UX** | Install Windows & Nerd Fonts (`Mono`) pruned to `131 MB` + bilingual `Fontconfig` XML | Delivers crisp bilingual (Latin/Arabic) rendering and terminal icon alignment | `5m` | [04-fonts-and-ux.md](docs/04-fonts-and-ux.md) |
 | **P5** | 🚀 **Runtimes** *(Next)* | Install isolated user-space toolchains (`mise` & `uv`) in `~/.local/bin` | Avoids `sudo pip`/`npm` conflicts and isolates project language versions | `2m` | [05-runtimes-mise-uv.md](docs/05-runtimes-mise-uv.md) |
 
 ---
