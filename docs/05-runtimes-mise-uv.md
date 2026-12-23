@@ -98,7 +98,7 @@ chezmoi add ~/.config/mise/config.toml ~/.bashrc ~/.profile && chezmoi status
 
 | Operation | Command | Behavior |
 | :--- | :--- | :--- |
-| Install global tool | `mise use -g @latest` | Installs to `~/.local/share/mise/` and updates `config.toml`. |
+| Install global tool | `mise use -g <tool>@latest` | Installs to `~/.local/share/mise/` and updates `config.toml`. |
 | Trust cloned repo | `mise trust` | Approves local `mise.toml` under `paranoid = true`. |
 | Upgrade all tools | `mise upgrade` | Upgrades tools respecting the `72h` cooldown policy. |
 | Audit health | `mise doctor` | Verifies `PATH`, `shims`, active shell, and settings. |
