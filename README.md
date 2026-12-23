@@ -23,6 +23,7 @@
 | **P4** | **Typography & UX** | Install Windows & Nerd Fonts (`Mono`) pruned to `131 MB` + bilingual `Fontconfig` XML | Delivers crisp bilingual (Latin/Arabic) rendering and terminal glyph alignment | `5m` | [04-fonts-and-ux.md](docs/04-fonts-and-ux.md) |
 | **P5** | **Orchestrator (`mise`)** | Install `mise` in `~/.local/bin`, wire shell activation, and enforce XDG directory isolation | Centralizes cross-language runtimes without `sudo` or `$HOME` pollution | `2m` | [05-mise-orchestrator.md](docs/05-mise-orchestrator.md) |
 | **P6** | **Python Ecosystem (`uv`)** | Install `uv`, Python `3.13`, `ruff`, `ty`, and `prek` with supply-chain hardening | Isolates Python tools/projects and enforces deterministic AI quality gates | `3m` | [06-python-ecosystem-uv.md](docs/06-python-ecosystem-uv.md) |
+| **P7** | **Python Blueprint** | Scaffold `src/` layout with `uv_build`, `Pydantic`, `structlog`, `pyproject.toml`, and `pytest` | Enforces strict typing, secret safety, and deterministic quality gates | `5m` | [07-python-project-blueprint.md](docs/07-python-project-blueprint.md) |
 
 ---
 
@@ -57,5 +58,6 @@ ubuntu-26-04-sop/
     ├── 03-git-ssh-and-chezmoi.md      # P3: gh CLI, SSH signing & chezmoi auto-sync
     ├── 04-fonts-and-ux.md             # P4: Windows/Nerd Fonts Mono & bilingual Fontconfig XML
     ├── 05-mise-orchestrator.md        # P5: Cross-language toolchain orchestrator (mise)
-    └── 06-python-ecosystem-uv.md      # P6: Python runtime & Rust quality gates (uv/ruff/ty/prek)
+    ├── 06-python-ecosystem-uv.md      # P6: Python runtime & Rust quality gates (uv/ruff/ty/prek)
+    └── 07-python-project-blueprint.md # P7: Production Python src/ layout, Pydantic, structlog & pytest
 ```
