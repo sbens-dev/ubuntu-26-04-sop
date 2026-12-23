@@ -5,7 +5,7 @@
 ---
 
 ## 1. Download Official Files
-1. **Ubuntu 26.04.1 LTS Desktop (`x86_64`):** Download `ubuntu-26.04.1-desktop-amd64.iso` and `SHA256SUMS` from `https://ubuntu.com`.
+1. **Ubuntu 26.04.1 LTS Desktop (`x86_64`):** Download `ubuntu-26.04.1-desktop-amd64.iso` and `SHA256SUMS` from `releases.ubuntu.com`.
 2. **Ventoy:** Download the latest release (`ventoy-*-linux.tar.gz` or Windows ZIP) from the official GitHub repository (`ventoy/Ventoy`).
 
 ---

@@ -58,7 +58,7 @@ sudo apt purge -y ubuntu-report popularity-contest apport && sudo apt autoremove
 ```bash
 sudo apt install -y git gh curl jq ripgrep
 gh auth login
-ssh-keygen -t ed25519 -C "your-id+username@https://github.com"
+ssh-keygen -t ed25519 -C "your-id+username@users.noreply.github.com"
 chezmoi init --apply YOUR_GITHUB_USERNAME
 ```
 * **Full SOP:** [docs/03-git-ssh-and-chezmoi.md](docs/03-git-ssh-and-chezmoi.md)
@@ -83,5 +83,6 @@ ubuntu-26-04-sop/
     ├── 01-ubuntu-base-install.md    # P1: UEFI/BIOS setup & clean OS installation
     ├── 02-security-and-privacy.md   # P2: UFW firewall & telemetry purge
     ├── 03-git-ssh-and-chezmoi.md    # P3: gh CLI, SSH signing & chezmoi auto-sync
-    └── 04-fonts-and-ux.md           # P4: Segoe UI, Nerd Fonts Mono & Fontconfig XML
+    ├── 04-fonts-and-ux.md           # P4: Segoe UI, Nerd Fonts Mono & Fontconfig XML
+    └── 05-runtimes-mise-uv.md       # P5: User-space runtimes (upcoming)
 ```

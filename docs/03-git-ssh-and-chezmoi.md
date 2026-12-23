@@ -17,10 +17,10 @@ sudo apt install -y git gh curl jq ripgrep
 ```bash
 gh auth login
 ssh-keygen -t ed25519 -C "your-id+username@users.noreply.github.com"
-eval "\$(ssh-agent -s)"
+eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
-gh ssh-key add ~/.ssh/id_ed25519.pub --title "\$(hostname)-auth" --type authentication
-gh ssh-key add ~/.ssh/id_ed25519.pub --title "\$(hostname)-sign" --type signing
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "$(hostname)-auth" --type authentication
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "$(hostname)-sign" --type signing
 ```
 
 ---
@@ -45,7 +45,7 @@ git config --global commit.gpgsign true
 ## 4. Install `chezmoi` (`~/.local/bin`) & Enable Auto-Sync
 
 ```bash
-sh -c "\$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
 chezmoi init --apply <your-github-username>
 ```
 
