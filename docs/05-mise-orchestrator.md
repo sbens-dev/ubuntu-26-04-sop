@@ -1,4 +1,4 @@
-# P5 — User-Space Runtimes & AI-Ready Tooling (`mise` & `uv`)
+# P5 — Cross-Language Toolchain Orchestrator (`mise`)
 
 ## Lesson Overview & Architectural Concept
 
@@ -11,11 +11,11 @@ On a clean Ubuntu 26.04.1 LTS workstation, installing languages via `sudo apt in
 ### The Solution: Function-Separated User-Space Architecture
 Following 2026 systems engineering standards ([Thoughtworks Technology Radar — Adopt](https://thoughtworks.com/en-us/radar/tools/mise)), we isolate runtimes inside `~/.local/`:
 * **[`mise`](https://mise.jdx.dev/) (Part 1):** Manages multi-language runtimes (`Node.js`, `Go`) and CLI tools (`starship`, `lazygit`, `ast-grep`).
-* **`uv` (Part 2):** Dedicated manager for `Python` interpreters, virtual environments, `uv tool`, and `uvx` (MCP servers).
+* **`uv` (Covered separately in [P6 — Python Ecosystem (`uv`)](06-python-ecosystem-uv.md)):** Dedicated manager for `Python` interpreters, virtual environments, `uv tool`, and `uvx` (MCP servers), intentionally excluded from `mise` to avoid double-shim overhead.
 
 ---
 
-## Part 1: `mise` — Unified Runtime & Tool Manager
+## Implementation: `mise` — Unified Cross-Language Manager
 
 ### XDG Directory Layout (Zero-Pollution)
 | Path | Role | Managed By |
@@ -104,4 +104,4 @@ chezmoi add ~/.config/mise/config.toml ~/.bashrc ~/.profile && chezmoi status
 
 ---
 
-**Previous Lesson:** [P4 — Bilingual Typography](04-fonts-and-ux.md)
+**Previous Lesson:** [P4 — Bilingual Typography](04-fonts-and-ux.md) | **Next Lesson:** [P6 — Python Ecosystem (`uv`)](06-python-ecosystem-uv.md)
