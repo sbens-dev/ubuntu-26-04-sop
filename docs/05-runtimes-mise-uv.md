@@ -70,7 +70,6 @@ EOF
 * `paranoid = true`: Requires explicit `mise trust` (by content hash) before running repo configs or hooks ([Paranoid Docs](https://mise.jdx.dev/paranoid.html)). Never set `trusted_config_paths` globally ([Security Docs](https://mise.jdx.dev/security.html)).
 * `aqua.cosign / slsa / minisign`: Enforces cryptographic provenance checks on prebuilt binaries ([Security Docs](https://mise.jdx.dev/security.html)).
 * `MISE_SAFE=1` & Git Worktrees: Under `paranoid = true`, trust is bound to content hashes and is never inherited across Git worktrees; automated bots can use `MISE_SAFE=1` to inspect versions without executing hooks ([Security Docs](https://mise.jdx.dev/security.html)).
-* `MISE_SAFE=1` & Git Worktrees: Under `paranoid = true`, trust is bound to content hashes and is never inherited across Git worktrees; automated bots can use `MISE_SAFE=1` to inspect versions without executing hooks ([Security Docs](https://mise.jdx.dev/security.html)).
 * `skills.auto_sync / prune`: Keeps offline AI agent skills synced in `~/.agents/skills/mise` ([Agents Docs](https://mise.jdx.dev/agents.html)).
 
 ---
