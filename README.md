@@ -1,88 +1,59 @@
-<div align="center">
+# 🐧 Ubuntu 26.04.1 LTS — Developer Workstation SOP
 
-# Ubuntu 26.04.1 LTS — Developer Workstation SOP
-
-**A priority-ordered, zero-pollution Standard Operating Procedure to install, harden, back up, and configure a clean Ubuntu workstation in under 30 minutes.**
+> ✨ A priority-ordered, zero-pollution Standard Operating Procedure to install, harden, back up, and configure a clean Ubuntu workstation in **under 30 minutes** — crafted as a hands-on engineering lesson explaining **What** each step does, **Why** it matters, and **How** to verify it.
 
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-26.04.1_LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-Zero--Pollution-2EA44F?style=for-the-badge)
+![Format](https://img.shields.io/badge/Format-What_%2F_Why_%2F_How-8957E5?style=for-the-badge)
 ![Setup Time](https://img.shields.io/badge/Setup_Time-%3C_30_Min-0969DA?style=for-the-badge)
 
-</div>
-
 > [!IMPORTANT]
-> **Why Priority Order Matters:** Never install runtimes or customize dotfiles before locking down the firewall (`UFW`) and enabling automated Git-backed configuration sync (`chezmoi`). Every phase below is ordered by engineering dependency.
+> **🧭 Why Priority Order Matters:** Never install language runtimes or customize dotfiles before locking down the firewall (`UFW`) and enabling automated Git-backed configuration sync (`chezmoi`). Every lesson below is ordered by strict engineering dependency.
 
 ---
 
-## Master Priority Roadmap (`P0` to `P5`)
+## 🗺️ Master Priority Roadmap (`P0` to `P5`)
 
-| Priority | Phase | Objective | Est. Time | Detailed SOP |
-| :--- | :--- | :--- | :---: | :--- |
-| **P0** | **Media Prep** | Create a reusable Ventoy USB drive & verify official Ubuntu ISO (`SHA256`) | `5min` | [00-ventoy-iso-prep.md](docs/00-ventoy-iso-prep.md) |
-| **P1** | **Base OS** | Configure UEFI/AHCI BIOS & install clean Ubuntu 26.04.1 LTS (`ext4` + `fstrim`) | `10min` | [01-ubuntu-base-install.md](docs/01-ubuntu-base-install.md) |
-| **P2** | **Security** | Update system, enable `UFW` firewall & purge telemetry daemons | `3min` | [02-security-and-privacy.md](docs/02-security-and-privacy.md) |
-| **P3** | **Identity & Backup** | Authenticate `gh`, configure SSH commit signing & `chezmoi` auto-sync | `5min` | [03-git-ssh-and-chezmoi.md](docs/03-git-ssh-and-chezmoi.md) |
-| **P4** | **Typography & UX** | Install Windows & Nerd Fonts (`Mono`) in `~/.local/share/fonts` + `Fontconfig` | `5min` | [04-fonts-and-ux.md](docs/04-fonts-and-ux.md) |
-| **P5** | **Runtimes** *(Next)* | Install isolated user-space toolchains (`mise` & `uv`) in `~/.local/bin` | `2min` | [05-runtimes-mise-uv.md](docs/05-runtimes-mise-uv.md) |
-
----
-
-## Core Engineering Rules
-
-* **Zero-Pollution `$HOME` & `/usr`:** User fonts live in `~/.local/share/fonts`, CLI binaries in `~/.local/bin`, and code repositories in `~/projects`.
-* **Read-Only Inspection First:** Inspect current system state before mutating any config file.
-* **Automatic Config Backup:** Every dotfile change is tracked via `chezmoi` with SSH-signed commits pushed automatically to GitHub.
+| Priority | Lesson / Phase | 🎯 What We Do | 💡 Why It Comes Here | ⏱️ Time | 📖 Detailed Lesson |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **P0** | 💿 **Media Prep** | Create a reusable Ventoy USB drive & verify official Ubuntu ISO (`SHA256`) | Prevents corrupted installs and eliminates repeated USB re-flashing | `5m` | [00-ventoy-iso-prep.md](docs/00-ventoy-iso-prep.md) |
+| **P1** | ⚙️ **Base OS** | Configure UEFI/AHCI BIOS & install clean Ubuntu 26.04.1 LTS (`ext4` + `fstrim`) | Establishes fast GPT boot, SSD wear protection, and a bloat-free base | `10m` | [01-ubuntu-base-install.md](docs/01-ubuntu-base-install.md) |
+| **P2** | 🛡️ **Security** | Update system, enable `UFW` firewall & purge telemetry daemons | Closes exposed network ports and stops background tracking before going online | `3m` | [02-security-and-privacy.md](docs/02-security-and-privacy.md) |
+| **P3** | 🔐 **Identity & Backup** | Authenticate `gh`, configure SSH commit signing & `chezmoi` auto-sync | Ensures every future config file is cryptographically signed and backed up | `5m` | [03-git-ssh-and-chezmoi.md](docs/03-git-ssh-and-chezmoi.md) |
+| **P4** | 🎨 **Typography & UX** | Install Windows & Nerd Fonts (`Mono`) in `~/.local/share/fonts` + `Fontconfig` | Delivers crisp bilingual (Latin/Arabic) rendering and terminal icon alignment | `5m` | [04-fonts-and-ux.md](docs/04-fonts-and-ux.md) |
+| **P5** | 🚀 **Runtimes** *(Next)* | Install isolated user-space toolchains (`mise` & `uv`) in `~/.local/bin` | Avoids `sudo pip`/`npm` conflicts and isolates project language versions | `2m` | [05-runtimes-mise-uv.md](docs/05-runtimes-mise-uv.md) |
 
 ---
 
-## Quick-Run Playbook (Command-First Execution)
+## 🧠 Core Engineering Principles (`What / Why / How`)
 
-> [!TIP]
-> Each block below shows the core commands for rapid execution. Click the **Full SOP** link under any phase for verification checks, GUI steps, and troubleshooting.
+### 1. 🧹 Zero-Pollution Home Directory
+* **🎯 What:** Keep `$HOME` (`~/`) completely free of ad-hoc scripts, loose binaries, and scattered Git repositories.
+* **💡 Why:** Prevents accidental `rm -rf` loss, simplifies OS reinstalls, and keeps backups deterministic.
+* **🛠️ How:** Store user fonts in `~/.local/share/fonts`, CLI binaries in `~/.local/bin`, and code repositories inside `~/projects`.
 
-### P0 & P1 — Boot Media & Base Installation (`15 min`)
-1. Flash Ventoy onto your USB drive and copy the official `ubuntu-26.04.1-desktop-amd64.iso` file.
-2. Set BIOS to **UEFI mode** (disable Legacy/CSM) and **AHCI** storage mode, then install Ubuntu on an `ext4` partition.
-* **Full SOP:** [docs/00-ventoy-iso-prep.md](docs/00-ventoy-iso-prep.md) | [docs/01-ubuntu-base-install.md](docs/01-ubuntu-base-install.md)
+### 2. 🔍 Read-Only Inspection First
+* **🎯 What:** Inspect current system state (`lsblk`, `ufw status`, `git status`, `fc-match`) before mutating any file or setting.
+* **💡 Why:** Eliminates blind assumptions and catches hardware, partition, or configuration conflicts early.
+* **🛠️ How:** Every lesson starts with non-destructive inspection commands and ends with verification checks.
 
-### P2 — Security Hardening & Telemetry Removal (`3min`)
-```bash
-sudo apt update && sudo apt full-upgrade -y
-sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw --force enable
-sudo apt purge -y ubuntu-report popularity-contest apport && sudo apt autoremove --purge -y
-```
-* **Full SOP:** [docs/02-security-and-privacy.md](docs/02-security-and-privacy.md)
-
-### P3 — Developer Identity, SSH Signing & `chezmoi` (`5min`)
-```bash
-sudo apt install -y git gh curl jq ripgrep
-gh auth login
-ssh-keygen -t ed25519 -C "your-id+username@users.noreply.github.com"
-chezmoi init --apply YOUR_GITHUB_USERNAME
-```
-* **Full SOP:** [docs/03-git-ssh-and-chezmoi.md](docs/03-git-ssh-and-chezmoi.md)
-
-### P4 — Windows & Bilingual Developer Typography (`5min`)
-```bash
-sudo apt install -y ttf-mscorefonts-installer fonts-crosextra-carlito fonts-crosextra-caladea
-fc-cache -f
-fc-match "monospace" && fc-match "monospace:lang=ar" && fc-match "sans-serif"
-```
-* **Full SOP:** [docs/04-fonts-and-ux.md](docs/04-fonts-and-ux.md)
+### 3. 🔄 Automated Dotfile Backup (`chezmoi` + SSH Signing)
+* **🎯 What:** Track every shell, Git, SSH config, and Fontconfig file in a private GitHub repository (`dotfiles`).
+* **💡 Why:** Enables 1-command disaster recovery on a fresh OS install while keeping private keys out of Git.
+* **🛠️ How:** Use `chezmoi add` with `autoCommit` and `autoPush` enabled over `Ed25519` SSH signing.
 
 ---
 
-## Repository Layout
+## 📂 Repository Layout
 
 ```text
 ubuntu-26-04-sop/
-├── README.md                        # Master priority-ordered SOP dashboard
+├── README.md                          # 🗺️ Master priority-ordered SOP dashboard
 └── docs/
-    ├── 00-ventoy-iso-prep.md        # P0: Ventoy USB & official ISO SHA256 check
-    ├── 01-ubuntu-base-install.md    # P1: UEFI/BIOS setup & clean OS installation
-    ├── 02-security-and-privacy.md   # P2: UFW firewall & telemetry purge
-    ├── 03-git-ssh-and-chezmoi.md    # P3: gh CLI, SSH signing & chezmoi auto-sync
-    ├── 04-fonts-and-ux.md           # P4: Segoe UI, Nerd Fonts Mono & Fontconfig XML
-    └── 05-runtimes-mise-uv.md       # P5: User-space runtimes (upcoming)
+    ├── 00-ventoy-iso-prep.md          # 💿 P0: Ventoy USB & official ISO SHA256 check
+    ├── 01-ubuntu-base-install.md      # ⚙️ P1: UEFI/BIOS setup & clean OS installation
+    ├── 02-security-and-privacy.md     # 🛡️ P2: UFW firewall & telemetry purge
+    ├── 03-git-ssh-and-chezmoi.md      # 🔐 P3: gh CLI, SSH signing & chezmoi auto-sync
+    ├── 04-fonts-and-ux.md             # 🎨 P4: Windows/Nerd Fonts Mono & Fontconfig XML
+    └── 05-runtimes-mise-uv.md         # 🚀 P5: User-space runtimes (upcoming)
 ```

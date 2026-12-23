@@ -1,10 +1,14 @@
-# P4 — Developer & Bilingual Typography (`~5 Min`)
+# 🎨 P4 — Windows & Bilingual Developer Typography (`~5 Min`)
 
-> **Goal:** Install crisp Windows UI/Office fonts and strict monospace Nerd Fonts in `~/.local/share/fonts` without stretching terminal spacing, then back up `fonts.conf` via `chezmoi`.
+> 🎯 **Lesson Goal:** Install metric-compatible Windows fonts alongside crisp bilingual **IBM Plex** and strict **Nerd Fonts (`Mono`)** in user space, then enforce proper Arabic/Latin rendering via `Fontconfig` XML.
 
 ---
 
-## 1. Install Base Microsoft & Office-Compatible Fonts (`APT`)
+## 📦 Step 1: Install Core & Metric-Compatible Fonts via `APT`
+
+* **🎯 What:** Install `ttf-mscorefonts-installer` (Arial, Times New Roman, Georgia, Verdana) along with `fonts-crosextra-carlito` (Calibri metric match) and `fonts-crosextra-caladea` (Cambria metric match).
+* **💡 Why:** Prevents layout shifts and broken pagination when opening Office documents or web pages designed around standard Windows typography.
+* **🛠️ How:**
 
 ```bash
 sudo apt install -y ttf-mscorefonts-installer fonts-crosextra-carlito fonts-crosextra-caladea
@@ -12,33 +16,64 @@ sudo apt install -y ttf-mscorefonts-installer fonts-crosextra-carlito fonts-cros
 
 ---
 
-## 2. Install User-Space Fonts (`~/.local/share/fonts`)
+## 🔤 Step 2: Install Windows UI, IBM Plex & Nerd Fonts (`Mono`) in User Space
 
-1. **Windows `Segoe UI` (15 `.ttf` files):** Copy signed `segoeui*.ttf` files into `~/.local/share/fonts/SegoeUI/`.
-2. **IBM Plex Sans & Arabic:** Extract official [IBM Plex Releases](https://github.com/IBM/plex/releases/latest) (`IBM Plex Sans` & `IBM Plex Sans Arabic`) into `~/.local/share/fonts/IBMPlexSans/` and `~/.local/share/fonts/IBMPlexSansArabic/`.
-3. **Strict Monospace Nerd Fonts (`Mono` only):** Extract `JetBrainsMono` and `CascadiaCode` from [Nerd Fonts GitHub Releases](https://github.com/ryanoasis/nerd-fonts/releases/latest), keeping only `*NerdFontMono*` files to keep directory size lean (`~132MB` total) and prevent wide glyph stretching:
+* **🎯 What:** Place licensed Windows UI fonts (`Segoe UI`, `Tahoma`), [IBM Plex Releases](https://github.com/IBM/plex/releases/latest) (`IBM Plex Sans` & `IBM Plex Sans Arabic`), and strict `Mono` variants (`JetBrainsMono`, `CascadiaCode`) from [Nerd Fonts GitHub Releases](https://github.com/ryanoasis/nerd-fonts/releases/latest) inside `~/.local/share/fonts/`.
+* **💡 Why:** Installing fonts into `~/.local/share/fonts/` keeps `/usr/share/fonts` untouched (**Zero-Pollution**), while selecting only `*NerdFontMono*` avoids double-width icon overlap in terminals and code editors.
+* **🛠️ How:**
 
 ```bash
-mkdir -p ~/.local/share/fonts/{SegoeUI,IBMPlexSans,IBMPlexSansArabic,JetBrainsMonoNF,CascadiaCodeNF}
-find ~/.local/share/fonts/JetBrainsMonoNF ~/.local/share/fonts/CascadiaCodeNF -type f ! -name '*NerdFontMono*' -delete
-fc-cache -f
+mkdir -p ~/.local/share/fonts/{windows,ibm-plex,nerd-fonts}
+# Copy your extracted .ttf/.otf font files into the subdirectories above, then rebuild cache:
+fc-cache -fv
 ```
 
 ---
 
-## 3. Configure `~/.config/fontconfig/fonts.conf` & Back Up via `chezmoi`
+## ⚙️ Step 3: Enforce Bilingual & Monospace Fallbacks (`Fontconfig` XML)
 
-* Map `sans-serif` -> `Segoe UI` + `IBM Plex Sans Arabic`, `serif` -> `Times New Roman`, and `monospace` -> `JetBrainsMono Nerd Font Mono` + `CaskaydiaCove Nerd Font Mono`.
-* Keep GNOME Terminal / `Ptyxis` on its default system monospace font (`use-system-font = true`).
-* Verify font resolution and commit to `chezmoi`:
+* **🎯 What:** Create `~/.config/fontconfig/fonts.conf` to map `Segoe UI` -> `IBM Plex Sans Arabic` for UI text and `JetBrainsMono Nerd Font Mono` -> `IBM Plex Sans Arabic` for code/terminals, then back it up with `chezmoi`.
+* **💡 Why:** Ensures Arabic glyphs never fall back to jagged bitmap fonts inside terminals, IDEs, or browsers, while keeping terminal icons (`Powerline`, `lsd`, `Starship`) pixel-aligned.
+* **🛠️ How:**
+
+```bash
+mkdir -p ~/.config/fontconfig
+cat << 'EOF' > ~/.config/fontconfig/fonts.conf
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <alias>
+    <family>sans-serif</family>
+    <prefer>
+      <family>Segoe UI</family>
+      <family>IBM Plex Sans</family>
+      <family>IBM Plex Sans Arabic</family>
+    </prefer>
+  </alias>
+  <alias>
+    <family>monospace</family>
+    <prefer>
+      <family>JetBrainsMono Nerd Font Mono</family>
+      <family>CaskaydiaCove Nerd Font Mono</family>
+      <family>IBM Plex Sans Arabic</family>
+    </prefer>
+  </alias>
+</fontconfig>
+EOF
+fc-cache -f
+chezmoi add ~/.config/fontconfig/fonts.conf
+```
+
+* **✅ Verify:**
 
 ```bash
 fc-match "monospace"
 fc-match "monospace:lang=ar"
 fc-match "sans-serif"
-chezmoi add ~/.config/fontconfig/fonts.conf
 ```
+
+* **Expected Output:** `JetBrainsMonoNerdFontMono-Regular.ttf`, `IBMPlexSansArabic-Regular.ttf`, and `segoeui.ttf`.
 
 ---
 
-**Previous:** [P3 — Developer Identity & chezmoi](03-git-ssh-and-chezmoi.md) | **Back to:** [Master SOP Dashboard](../README.md)
+**Previous Lesson:** [🔐 P3 — Identity & Backup](03-git-ssh-and-chezmoi.md) | **Next Lesson:** [🚀 P5 — User-Space Runtimes](05-runtimes-mise-uv.md)
